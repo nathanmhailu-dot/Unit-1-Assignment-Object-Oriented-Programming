@@ -26,7 +26,15 @@ class Automobile {
   public void setMake() {
 
     System.out.println("Select Buick, Chevrolet, or Pontiac (b,c,p): ");
-    switch(scanner.next().charAt(0)){
+    String input = scanner.next();
+    
+    if (input.length() != 1) {
+        System.out.println("Please enter only one character");
+        setMake();
+        return;
+    }
+    
+    switch(input.charAt(0)){
         case 'b':
             this.make = "Buick";
             break;
@@ -45,7 +53,15 @@ class Automobile {
 
   public void setColor() {
     System.out.println("Select blue, green, or red (b,g,r):");
-    switch(scanner.next().charAt(0)){
+    String input = scanner.next();
+    
+    if (input.length() != 1) {
+        System.out.println("Please enter only one character");
+        setColor();
+        return;
+    }
+    
+    switch(input.charAt(0)){
         case 'b':
             this.color = "blue";
             break;
@@ -57,7 +73,7 @@ class Automobile {
             break;
         default:
           System.out.println("The only valid options are 'b', 'g', and 'r'");
-        
+          setColor();
     }
   }
 
